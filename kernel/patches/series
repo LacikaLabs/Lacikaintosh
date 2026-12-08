@@ -1,3 +1,4 @@
 # Ordered list of Lacikaintosh patch files.
 # Add one reviewed patch path per line, relative to kernel/patches/.
 0001-lacika-platform-descriptor.patch
+0002-hanoip-platform-metadata.patch
