@@ -12,7 +12,8 @@
       "value": "Qualcomm SDM Magpie",
       "evidence_status": "source_confirmed",
       "evidence": "Motorola HANOIP kernel DTS root declares compatible=qcom,sdmmagpie, qcom,msm-id=<365 0x0>, qcom,msm-name=SDMMAGPIE.",
-      "source": "https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/14/arch/arm64/boot/dts/qcom/sdmmagpie.dtsi"
+      "source": "https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/ab5687e4937cbfaddc1bfa768e32c84472f20074/arch/arm64/boot/dts/qcom/sdmmagpie.dtsi",
+      "source_commit": "ab5687e4937cbfaddc1bfa768e32c84472f20074"
     },
     "soc_marketing_identity": {
       "value": null,
@@ -23,9 +24,18 @@
       "value": null,
       "evidence_status": "unresolved",
       "candidates": [
-        {"name": "EVT1", "board_id": "0x4C 0xA100"},
-        {"name": "DVT1", "board_id": "0x4C 0xB100"},
-        {"name": "DVT2", "board_id": "0x4C 0xB200"}
+        {
+          "name": "EVT1",
+          "board_id": "0x4C 0xA100"
+        },
+        {
+          "name": "DVT1",
+          "board_id": "0x4C 0xB100"
+        },
+        {
+          "name": "DVT2",
+          "board_id": "0x4C 0xB200"
+        }
       ],
       "note": "The matching overlay for this physical handset has not been identified."
     },
@@ -36,7 +46,11 @@
       "note": "The common SoC DTS defines CPU0 through CPU7. Live online state and exact topology remain unverified."
     },
     "firmware_interfaces": {
-      "psci": {"version": "1.0", "method": "smc", "evidence_status": "source_confirmed"}
+      "psci": {
+        "version": "1.0",
+        "method": "smc",
+        "evidence_status": "source_confirmed"
+      }
     },
     "interrupts": {
       "gic": "GICv3",
@@ -73,7 +87,10 @@
       "capacity": null
     },
     "pmic": {
-      "descriptions": ["PM6150", "PM6150L"],
+      "descriptions": [
+        "PM6150",
+        "PM6150L"
+      ],
       "evidence_status": "source_confirmed",
       "note": "Exact populated board configuration remains to be validated."
     },
