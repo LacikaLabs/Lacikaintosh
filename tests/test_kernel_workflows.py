@@ -126,11 +126,11 @@ class KernelPatchWorkflowTests(unittest.TestCase):
         )
 
     def test_export_refuses_nonempty_series(self) -> None:
+        assembled = self.assemble("assembled-nonempty-series")
         self.series.write_text("# ordered\n0001-existing.patch\n", encoding="utf-8")
         (self.project / "kernel" / "patches" / "0001-existing.patch").write_text(
             "placeholder\n", encoding="utf-8"
         )
-        assembled = self.assemble("assembled-nonempty-series")
         result = run([
             "bash", str(self.project / "kernel" / "export.sh"), str(assembled)
         ], ok=False)
