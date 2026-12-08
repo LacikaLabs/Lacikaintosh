@@ -68,8 +68,8 @@ def validate(data: object) -> list[str]:
         errors.append("support_status must remain 'research' until support is demonstrated")
     if data.get("boot_confirmed") is not False:
         errors.append("boot_confirmed must remain false until reproducible boot evidence exists")
-    if data.get("warning") is not None:
-        errors.append("legacy warning field must be replaced by inventory_document and evidence notes")
+    if not isinstance(data.get("warning"), str) or not data["warning"].strip():
+        errors.append("warning must explain that this is source-backed preliminary inventory only")
     if data.get("inventory_document") != "HARDWARE-INVENTORY.md":
         errors.append("inventory_document must reference HARDWARE-INVENTORY.md")
     return errors
