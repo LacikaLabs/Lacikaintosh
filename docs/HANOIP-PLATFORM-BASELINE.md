@@ -48,7 +48,7 @@ Bluetooth remains intentionally disabled by project policy.
 Run:
 
     python3 tools/validate_hanoip_platform.py
-    python3 -m unittest tests.test_hanoip_platform -v
+    python3 -m unittest discover -s tests -p 'test_hanoip_platform.py' -v
 
 These checks validate the evidence inventory only. They do not probe the phone,
 compile XNU, or prove hardware support.
