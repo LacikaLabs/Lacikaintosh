@@ -10,14 +10,14 @@
   },
   "platform": {
     "soc_family": {
-      "value": "SM7150 / SDM Magpie platform",
+      "value": "SDM Magpie (qcom,sdmmagpie; MSM ID 365)",
       "evidence_status": "verified_from_source",
-      "note": "The HANOIP device-tree family is present in the cited SDM Magpie kernel tree. The upstream repository name contains 'sm6150', so repository naming alone is not used as SoC evidence."
+      "note": "The pinned HANOIP kernel source identifies the platform as SDM Magpie. This device-tree identity alone does not establish a commercial Snapdragon marketing model."
     },
     "device_tree": {
-      "source_repository": "motorola-sm6150-devs/android_kernel_motorola_sm6150",
-      "source_branch": "lineage-20",
-      "source_commit": "5b04fac0cb2a8311ae69c8644384426e838d91fe",
+      "source_repository": "moto-hanoip/android_kernel_motorola_msm-4.14",
+      "source_branch": "14",
+      "source_commit": "ab5687e4937cbfaddc1bfa768e32c84472f20074",
       "base_soc_file": "arch/arm64/boot/dts/qcom/sdmmagpie.dtsi",
       "hanoip_overlay_files": [
         "arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-evt1-overlay.dts",
@@ -29,6 +29,16 @@
         "value": null,
         "evidence_status": "unknown",
         "note": "The source tree has EVT1, DVT1 and DVT2 overlay variants. The exact overlay for this physical handset has not been identified."
+      },
+      "source_url": "https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/tree/ab5687e4937cbfaddc1bfa768e32c84472f20074/arch/arm64/boot/dts/qcom",
+      "source_file_blobs": {
+        "sdmmagpie.dtsi": "da9805d4cd816033dee6cb76f98a14229bcecd53",
+        "sdmmagpie-hanoip-common-overlay.dtsi": "72aed776073af45772a33f65f42b3743b069b44d",
+        "sdmmagpie-hanoip-evt1-overlay.dts": "2d54a21282f43615308c1b519ef26f158357455f",
+        "sdmmagpie-hanoip-dvt1-overlay.dts": "892020f4435380e8aa0147d29dd4eeab3716e9ae",
+        "sdmmagpie-hanoip-dvt2-overlay.dts": "4f0f1b4c2c81b5bd96ea93e4061324eb1a27f60d",
+        "hanoi-panel.dtsi": "e3aa6560fd0c73a2c29315650549651a65fa8420",
+        "sdmmagpie-hanoi-touchscreen.dtsi": "c97ec9240868d7d20a74b9b2c1f94d6fc5b9717d"
       }
     },
     "cpu": {
@@ -88,13 +98,19 @@
       ],
       "evidence_status": "verified_from_source",
       "note": "These identifiers are read from the EVT1 overlay. They do not prove that this phone selects that overlay."
+    },
+    "soc_identity": {
+      "commercial_model": null,
+      "evidence_status": "unknown",
+      "note": "Do not infer a Snapdragon marketing model from SDM Magpie naming alone."
     }
   },
   "evidence_policy": {
-    "source_kind": "third_party_kernel_device_tree",
+    "source_kind": "third_party_motorola_hanoip_kernel_tree",
     "source_is_motorola_official": false,
     "copied_source_code": false,
-    "warning": "Device-tree descriptions are evidence of the Linux platform configuration, not proof that corresponding Darwin/XNU drivers exist or work. Confirm the exact board variant and runtime hardware before using values for initialization."
+    "warning": "Pinned third-party Linux device-tree metadata only; not an XNU hardware description or proof of working drivers.",
+    "source_commit": "ab5687e4937cbfaddc1bfa768e32c84472f20074"
   },
   "support_status": "research",
   "boot_confirmed": false,
