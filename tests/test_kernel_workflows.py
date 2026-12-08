@@ -46,6 +46,9 @@ class KernelPatchWorkflowTests(unittest.TestCase):
             encoding="utf-8",
         )
         self.series = self.project / "kernel" / "patches" / "series"
+        # Keep each fixture isolated from real project patches in the source checkout.
+        for existing_patch in (self.project / "kernel" / "patches").glob("*.patch"):
+            existing_patch.unlink()
         self.series.write_text("# Ordered patch list\n", encoding="utf-8")
 
     def tearDown(self) -> None:
