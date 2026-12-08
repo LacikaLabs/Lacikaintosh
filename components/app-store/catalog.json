@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "component": "app-store",
+  "catalog_status": "research",
+  "source": "synthetic-fixture",
+  "items": [
+    {
+      "id": "example.reader",
+      "name": "Example Reader",
+      "version": "1.0",
+      "bundle_id": "org.example.reader",
+      "minimum_platform": "ios",
+      "minimum_version": "17.0",
+      "availability": "fixture_only"
+    }
+  ],
+  "note": "Synthetic metadata for parser tests only. Not a real App Store listing or downloadable package."
+}
