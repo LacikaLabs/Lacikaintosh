@@ -1,6 +1,6 @@
 # XNU kernel integration
 
-**Status: first Lacikaintosh-owned ARM64 helper added; XNU has not been built or booted.**
+**Status: Lacikaintosh-owned ARM64 platform metadata is now registered in the pinned XNU source build description. XNU has not yet been compiled or booted.**
 
 ## Source model
 
@@ -8,22 +8,27 @@ Lacikaintosh keeps its own files in `overlay/` and changes to existing Apple
 files in ordered patches. The upstream pin is XNU xnu-12377.121.6 at
 `ac9718fb1af618d5ce8678d0dc6e8a58f252216f`.
 
-## First owned source contribution
+## ARM64 platform code
 
 - `overlay/osfmk/arm64/lacika_platform.h`
 - `overlay/osfmk/arm64/lacika_platform.c`
+- `overlay/osfmk/arm64/lacika_hanoip_platform.h`
+- `overlay/osfmk/arm64/lacika_hanoip_platform.c`
 - `patches/0001-lacika-platform-descriptor.patch`
+- `patches/0002-hanoip-platform-metadata.patch`
 
-The helper validates a versioned, bounded platform descriptor and rejects
-unknown flags and malformed names. It performs no register access, memory-map
-setup, interrupt configuration, device probing, or hardware initialization.
-It is a small kernel-side contract for later platform packages, not HANOIP
-support by itself.
+The generic helper validates a versioned, bounded platform descriptor. The
+HANOIP module describes reference SDMMAGPIE metadata from the pinned public
+device-tree analysis: MSM ID 365, GIC/PDC address constants, architectural
+timer declaration and CPU topology. Its validator rejects inconsistent
+metadata. It performs no register access, memory discovery, interrupt setup,
+device probing or hardware initialization.
 
-The patch registers the source in `osfmk/conf/files.arm64` and exports the
-header through the ARM64 Makefile. The native host test checks the validator's
-input and error cases. A host test is not a substitute for compiling the
-complete XNU kernel with Apple's build environment.
+Patch 0002 registers the HANOIP source in `osfmk/conf/files.arm64` and exports
+its header through the ARM64 Makefile. The native host test checks valid and
+invalid metadata cases. The patch was checked against the expected post-0001
+XNU file contexts. A host test is not a substitute for compiling the complete
+XNU kernel with Apple's build environment.
 
 ## Commands
 
@@ -36,9 +41,12 @@ complete XNU kernel with Apple's build environment.
 
 - No reproducible XNU kernel build or link has been completed.
 - No kernel has been booted in an emulator or on HANOIP.
-- The descriptor is not yet called by an XNU platform startup path.
-- HANOIP-specific CPU, interrupt, timer, memory, and peripheral integration
-  belongs to the next platform phase and requires verified hardware evidence.
+- The platform metadata is not yet called by an XNU platform startup path.
+- HANOIP CPU, interrupt, timer, memory and peripheral initialization still
+  require integration and verification against the actual boot environment.
+- The physical handset's selected EVT1/DVT1/DVT2 overlay remains unresolved;
+  `dtbo_idx=1` and active slot `_b` do not identify the board variant by
+  themselves.
 - Bluetooth remains intentionally out of scope for the planned HANOIP port.
 - No firmware, proprietary binaries, private keys, credentials or signing
   material are included.
