@@ -40,6 +40,20 @@ class HanoipPlatformInventoryTests(unittest.TestCase):
         profile["subsystem_evidence"]["bluetooth"]["status"] = "enabled"
         self.assertIn("Bluetooth must remain disabled by project policy", validate(profile))
 
+    def test_source_revision_is_pinned(self) -> None:
+        evidence = self.profile["evidence"]
+        self.assertEqual(evidence["source_commit"], "ab5687e4937cbfaddc1bfa768e32c84472f20074")
+        self.assertTrue(evidence["repository_archived"])
+
+    def test_unpinned_source_is_rejected(self) -> None:
+        from tools.validate_hanoip_platform import validate
+        profile = json.loads(json.dumps(self.profile))
+        profile["evidence"]["source_commit"] = "main"
+        self.assertIn(
+            "evidence.source_commit must be a full lowercase Git commit SHA",
+            validate(profile),
+        )
+
     def test_soc_marketing_name_is_not_invented(self) -> None:
         self.assertEqual(
             self.profile["soc_platform"]["marketing_soc_identity"],
