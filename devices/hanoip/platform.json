@@ -139,5 +139,82 @@
     }
   },
   "implementation_status": "inventory_only",
-  "boot_confirmed": false
+  "boot_confirmed": false,
+  "physical_device_observations": {
+    "collection_method": "Android getprop via adb shell",
+    "collected_at": "2026-12-08",
+    "properties": {
+      "ro.board.platform": {
+        "value": "sm6150",
+        "status": "observed_on_user_device"
+      },
+      "ro.soc.model": {
+        "value": "SM7150",
+        "status": "observed_on_user_device"
+      },
+      "ro.soc.manufacturer": {
+        "value": "QTI",
+        "status": "observed_on_user_device"
+      },
+      "ro.boot.hardware": {
+        "value": "qcom",
+        "status": "observed_on_user_device"
+      },
+      "ro.boot.hardware.sku": {
+        "value": "XT2135-2",
+        "status": "observed_on_user_device"
+      },
+      "ro.boot.product.hardware.sku": {
+        "value": "dn",
+        "status": "observed_on_user_device"
+      },
+      "ro.boot.sku_variant": {
+        "value": "nq",
+        "status": "observed_on_user_device"
+      },
+      "ro.boot.hardware.revision": {
+        "value": "pvt",
+        "status": "observed_on_user_device"
+      },
+      "ro.boot.revision": {
+        "value": "pvt",
+        "status": "observed_on_user_device"
+      },
+      "ro.product.board": {
+        "value": "hanoip",
+        "status": "observed_on_user_device"
+      },
+      "ro.hardware.egl": {
+        "value": "adreno",
+        "status": "observed_on_user_device"
+      },
+      "ro.hardware.vulkan": {
+        "value": "adreno",
+        "status": "observed_on_user_device"
+      },
+      "ro.hardware.nfc_nci": {
+        "value": "pn54x",
+        "status": "observed_on_user_device"
+      },
+      "ro.hardware.sensors": {
+        "value": "hanoip",
+        "status": "observed_on_user_device"
+      },
+      "ro.boot.baseband": {
+        "value": "msm",
+        "status": "observed_on_user_device"
+      },
+      "ro.boot.boot_devices": {
+        "value": "soc/1d84000.ufshc",
+        "status": "observed_on_user_device"
+      }
+    },
+    "interpretation": {
+      "soc_model": "SM7150 is directly reported by Android; retained separately from ro.board.platform sm6150.",
+      "board_platform": "sm6150 is the Android board-platform string, not a board-revision identifier.",
+      "pvt": "PVT is the reported hardware revision label; it cannot safely be mapped to EVT1/DVT1/DVT2 device-tree board IDs without a documented mapping.",
+      "device_tree_access": "Reads of /proc/device-tree/model, qcom,board-id and qcom,msm-id returned Permission denied in the user's shell; values remain unobserved.",
+      "note": "Android properties are observations from the user's running Android build, not proof of Darwin/XNU hardware support."
+    }
+  }
 }
