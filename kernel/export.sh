@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-source "$(dirname -- "\${BASH_SOURCE[0]}")/lib.sh"
+source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"
 usage() {
   cat <<'USAGE'
 Usage: bash kernel/export.sh ASSEMBLED_XNU_TREE
@@ -40,7 +40,7 @@ git -C "$tree" diff --binary --no-ext-diff --no-renames HEAD -- > "$patch_tmp"
 if [[ -s "$patch_tmp" ]]; then
   count=0
   while IFS= read -r entry; do
-    entry="\${entry%%#*}"
+    entry="${entry%%#*}"
     entry="$(printf '%s' "$entry" | tr -d '[:space:]')"
     [[ -z "$entry" ]] || count=$((count + 1))
   done < "$KERNEL_DIR/patches/series"
