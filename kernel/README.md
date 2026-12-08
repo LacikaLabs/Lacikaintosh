@@ -1,12 +1,62 @@
 # XNU kernel integration
 
-**Status: NOT STARTED — no XNU source is vendored in this repository.**
+**Status: SOURCE INFRASTRUCTURE STARTED — no Lacikaintosh kernel has been built or booted.**
 
-Proposed separation:
-- `upstream/`: source checkout location or documented source reference; do not commit a second unreviewed source dump.
-- `patches/`: Lacikaintosh-authored, reviewable patch series with provenance and license notices.
-- `overlay/`: project-owned additions kept separate from upstream files.
-- `scripts/`: deterministic apply, export and verification tooling.
-- `tests/`: host-side checks and regression tests.
+## Source model
 
-First select and pin an exact upstream XNU revision, verify its license, toolchain and ARM64 target, then document the delta required for this platform. Do not describe a config template as a kernel build system.
+Lacikaintosh follows the useful separation used by HakiOS without copying its
+implementation:
+
+| Path | Purpose |
+| --- | --- |
+| `UPSTREAM` | Exact public Apple XNU URL, release tag and commit SHA. |
+| `overlay/` | Lacikaintosh-owned files placed at their corresponding paths in the XNU tree. |
+| `patches/` | Reviewed changes to existing upstream files. |
+| `patches/series` | Ordered list of patches to apply. |
+| `lib.sh` | Shared validation and path helpers. |
+| `assemble.sh` | Fetches and verifies the pinned source, copies the overlay and applies the patch series. |
+| `verify.sh` | Repeats assembly in a temporary directory and checks source/patch integrity. |
+
+The initial baseline is XNU `xnu-12377.121.6`, pinned to commit
+`ac9718fb1af618d5ce8678d0dc6e8a58f252216f`. This is a public source baseline
+also used in the HakiOS tree audit. It is not a claim that HANOIP is supported,
+and it does not establish iOS 27 compatibility.
+
+## Commands
+
+Offline metadata validation:
+
+```sh
+make check-kernel-metadata
+```
+
+Fetch and assemble the exact upstream source:
+
+```sh
+bash kernel/assemble.sh ../xnu-lacikaintosh
+```
+
+Verify that the pinned source and patch series assemble:
+
+```sh
+bash kernel/verify.sh
+```
+
+Both network commands accept `--from REPOSITORY_URL` to use a local clone or
+mirror containing the same tag. The destination for assemble must not already
+exist.
+
+## Current limits
+
+- The patch series is intentionally empty.
+- The overlay contains no kernel implementation yet.
+- There is not yet a build script: the exact external toolchain, SDK inputs and
+  ARM64 platform configuration must be established before a build command can
+  be called reproducible.
+- Assembly and verification do not compile, link, boot, or test a kernel.
+- No firmware, proprietary binaries, private keys, credentials or signing
+  material are downloaded or stored.
+
+Next infrastructure tasks are a reviewed export workflow, patch round-trip
+verification, a toolchain capability report, and then the first minimal
+Lacikaintosh-owned XNU source addition.
