@@ -3,8 +3,9 @@
 
 .DEFAULT_GOAL := help
 PYTHON ?= python3
+BASH ?= bash
 
-.PHONY: help check check-configs check-hanoip check-kernel-metadata kernel-verify check-native test status
+.PHONY: help check check-configs check-hanoip check-kernel-metadata check-shell kernel-verify check-native test status
 
 help:
 	@echo "Lacikaintosh development targets"
@@ -13,11 +14,12 @@ help:
 	@echo "  make check-configs         Validate iOS 26/27 research templates"
 	@echo "  make check-hanoip          Validate the HANOIP inventory metadata"
 	@echo "  make check-kernel-metadata Validate the pinned XNU metadata and patch series"
+	@echo "  make check-shell           Syntax-check kernel workflow scripts"
 	@echo "  make kernel-verify         Fetch pinned XNU and verify source assembly"
 	@echo "  make check-native          Compile and run native C component tests"
 	@echo "  make status                Print the current research status"
 
-check: check-configs check-hanoip check-kernel-metadata check-native test
+check: check-configs check-hanoip check-kernel-metadata check-shell check-native test
 
 check-configs:
 	$(PYTHON) scripts/check-configs.py
@@ -27,6 +29,9 @@ check-hanoip:
 
 check-kernel-metadata:
 	$(PYTHON) scripts/check-kernel-metadata.py
+
+check-shell:
+	$(BASH) -n kernel/lib.sh kernel/assemble.sh kernel/verify.sh kernel/export.sh kernel/import-patch.sh
 
 # Network operation; intentionally separate from the default offline checks.
 kernel-verify:
