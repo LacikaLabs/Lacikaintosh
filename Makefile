@@ -5,7 +5,7 @@
 PYTHON ?= python3
 BASH ?= bash
 
-.PHONY: help check check-configs check-hanoip check-kernel-metadata check-shell kernel-verify kernel-roundtrip toolchain-report check-native test status
+.PHONY: help check check-configs check-hanoip check-kernel-metadata check-shell check-toolchain kernel-verify kernel-roundtrip toolchain-report check-native test status
 
 help:
 	@echo "Lacikaintosh development targets"
@@ -15,13 +15,14 @@ help:
 	@echo "  make check-hanoip          Validate the HANOIP inventory metadata"
 	@echo "  make check-kernel-metadata Validate the pinned XNU metadata and patch series"
 	@echo "  make check-shell           Syntax-check kernel workflow scripts"
+	@echo "  make check-toolchain       Emit machine-readable host capability inventory"
 	@echo "  make kernel-verify         Fetch pinned XNU and verify source assembly"
 	@echo "  make kernel-roundtrip      Test patch import/export with local Git fixtures"
 	@echo "  make toolchain-report      Inventory compiler, linker, SDK and ARM64 capabilities"
 	@echo "  make check-native          Compile and run native C component tests"
 	@echo "  make status                Print the current research status"
 
-check: check-configs check-hanoip check-kernel-metadata check-shell check-native test
+check: check-configs check-hanoip check-kernel-metadata check-shell check-toolchain check-native test
 
 check-configs:
 	$(PYTHON) scripts/check-configs.py
