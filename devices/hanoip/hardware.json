@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "device": {
+    "manufacturer": "Motorola",
+    "product": "Moto G60",
+    "codename": "hanoip",
+    "architecture": "arm64",
+    "android_version": "12",
+    "android_build": "S2RIS32.32-20-9-9-2-3",
+    "soc_family": {
+      "value": "SM6150",
+      "evidence_status": "reported_unverified",
+      "note": "Recorded from project inventory; confirm against authoritative device-tree and SoC source before using as a build target."
+    }
+  },
+  "support_status": "research",
+  "boot_confirmed": false,
+  "warning": "Inventory metadata only. This file is not a hardware description, device tree, driver configuration, or boot profile."
+}
