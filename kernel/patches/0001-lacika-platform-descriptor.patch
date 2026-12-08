@@ -1,0 +1,23 @@
+diff --git a/osfmk/conf/files.arm64 b/osfmk/conf/files.arm64
+index 0000000..0000000 100644
+--- a/osfmk/conf/files.arm64
++++ b/osfmk/conf/files.arm64
+@@ -1,5 +1,6 @@
+ OPTIONS/config_ecc_logging	optional config_ecc_logging
+ OPTIONS/fb			optional fb
+ 
++osfmk/arm64/lacika_platform.c	standard
+ OPTIONS/debug			optional debug
+ 
+ osfmk/vm/vm_apple_protect.c	 standard
+diff --git a/osfmk/arm64/Makefile b/osfmk/arm64/Makefile
+index 0000000..0000000 100644
+--- a/osfmk/arm64/Makefile
++++ b/osfmk/arm64/Makefile
+@@ -27,6 +27,7 @@ EXPORT_MD_LIST = \
+ 	cpc_arm64.h \
+ 	hv_hvc.h \
++	lacika_platform.h \
+ 	lowglobals.h \
+ 	machine_cpuid.h \
+ 	machine_remote_time.h \
