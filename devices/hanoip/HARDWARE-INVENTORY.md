@@ -6,19 +6,19 @@
 
 ## Evidence sources
 
-The primary public reference used for this inventory is the archived Motorola HANOIP kernel tree:
+The primary public reference used for this inventory is the archived Motorola HANOIP kernel tree, pinned to commit `ab5687e4937cbfaddc1bfa768e32c84472f20074` (branch `14`, last branch commit inspected).
 
 - [Kernel repository](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14), branch `14`
-- [SDM Magpie SoC device tree](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/14/arch/arm64/boot/dts/qcom/sdmmagpie.dtsi)
-- [HANOIP common overlay](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/14/arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-common-overlay.dtsi)
-- [HANOIP DVT1 overlay](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/14/arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-dvt1-overlay.dts)
-- [HANOIP DVT2 overlay](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/14/arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-dvt2-overlay.dts)
-- [HANOIP EVT1 overlay](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/14/arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-evt1-overlay.dts)
-- [Hanoi display panel include](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/14/arch/arm64/boot/dts/qcom/hanoi-panel.dtsi)
-- [Hanoi touchscreen include](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/14/arch/arm64/boot/dts/qcom/sdmmagpie-hanoi-touchscreen.dtsi)
-- [HANOIP kernel defconfig](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/14/arch/arm64/configs/vendor/hanoip_defconfig)
+- [SDM Magpie SoC device tree](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/ab5687e4937cbfaddc1bfa768e32c84472f20074/arch/arm64/boot/dts/qcom/sdmmagpie.dtsi)
+- [HANOIP common overlay](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/ab5687e4937cbfaddc1bfa768e32c84472f20074/arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-common-overlay.dtsi)
+- [HANOIP DVT1 overlay](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/ab5687e4937cbfaddc1bfa768e32c84472f20074/arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-dvt1-overlay.dts)
+- [HANOIP DVT2 overlay](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/ab5687e4937cbfaddc1bfa768e32c84472f20074/arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-dvt2-overlay.dts)
+- [HANOIP EVT1 overlay](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/ab5687e4937cbfaddc1bfa768e32c84472f20074/arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-evt1-overlay.dts)
+- [Hanoi display panel include](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/ab5687e4937cbfaddc1bfa768e32c84472f20074/arch/arm64/boot/dts/qcom/hanoi-panel.dtsi)
+- [Hanoi touchscreen include](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/ab5687e4937cbfaddc1bfa768e32c84472f20074/arch/arm64/boot/dts/qcom/sdmmagpie-hanoi-touchscreen.dtsi)
+- [HANOIP kernel defconfig](https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/ab5687e4937cbfaddc1bfa768e32c84472f20074/arch/arm64/configs/vendor/hanoip_defconfig)
 
-This is evidence from the Android/Linux device support tree. It is not evidence that these Linux drivers can be reused directly in XNU.
+The source repository is archived. Pinning this commit makes the inventory reproducible even if the branch changes. This is evidence from the Android/Linux device support tree. It is not evidence that these Linux drivers can be reused directly in XNU.
 
 ## Source-backed findings
 
