@@ -7,8 +7,8 @@
   },
   "evidence": {
     "classification": "reference_device_tree",
-    "repository": "motorola-sm6150-devs/android_kernel_motorola_sm6150",
-    "branch": "lineage-20",
+    "repository": "moto-hanoip/android_kernel_motorola_msm-4.14",
+    "branch": "14",
     "note": "Factual inventory extracted from the archived public Motorola HANOIP Linux kernel tree at a pinned commit. No GPL device-tree source code is copied into the XNU overlay. Board revision on the user's individual phone remains unknown.",
     "source_files": [
       "arch/arm64/boot/dts/qcom/sdmmagpie.dtsi",
