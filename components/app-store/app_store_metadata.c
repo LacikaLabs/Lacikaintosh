@@ -3,16 +3,27 @@
 #include <ctype.h>
 #include <string.h>
 
-static int valid_bundle_id(const char *value)
+static size_t bounded_length(const char *value, size_t capacity)
 {
+    size_t length = 0u;
+
+    while (length < capacity && value[length] != '\0') {
+        ++length;
+    }
+    return length;
+}
+
+static int valid_bundle_id(const char *value, size_t capacity)
+{
+    size_t length = bounded_length(value, capacity);
     int segment_has_character = 0;
     int saw_dot = 0;
 
-    if (value == 0 || value[0] == '\0') {
+    if (length == 0u || length == capacity) {
         return 0;
     }
 
-    for (size_t i = 0; value[i] != '\0'; ++i) {
+    for (size_t i = 0u; i < length; ++i) {
         unsigned char ch = (unsigned char)value[i];
 
         if (ch == '.') {
@@ -42,18 +53,20 @@ uint32_t lacika_app_store_validate_metadata(
         return LACIKA_APP_STORE_ERR_NULL;
     }
 
-    if (!valid_bundle_id(metadata->bundle_id) ||
-        strlen(metadata->bundle_id) > LACIKA_APP_STORE_BUNDLE_ID_MAX) {
+    if (!valid_bundle_id(metadata->bundle_id,
+                         sizeof(metadata->bundle_id))) {
         errors |= LACIKA_APP_STORE_ERR_BUNDLE_ID;
     }
 
-    if (metadata->version[0] == '\0' ||
-        strlen(metadata->version) > LACIKA_APP_STORE_VERSION_MAX) {
+    if (bounded_length(metadata->version, sizeof(metadata->version)) == 0u ||
+        bounded_length(metadata->version, sizeof(metadata->version)) ==
+            sizeof(metadata->version)) {
         errors |= LACIKA_APP_STORE_ERR_VERSION;
     }
 
-    if (metadata->display_name[0] == '\0' ||
-        strlen(metadata->display_name) > LACIKA_APP_STORE_NAME_MAX) {
+    if (bounded_length(metadata->display_name, sizeof(metadata->display_name)) == 0u ||
+        bounded_length(metadata->display_name, sizeof(metadata->display_name)) ==
+            sizeof(metadata->display_name)) {
         errors |= LACIKA_APP_STORE_ERR_NAME;
     }
 
