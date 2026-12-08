@@ -9,7 +9,7 @@
     "classification": "reference_device_tree",
     "repository": "motorola-sm6150-devs/android_kernel_motorola_sm6150",
     "branch": "lineage-20",
-    "note": "Factual inventory extracted from public Linux device-tree metadata. No GPL device-tree source code is copied into the XNU overlay. Board revision on the user's individual phone remains unknown.",
+    "note": "Factual inventory extracted from the archived public Motorola HANOIP Linux kernel tree at a pinned commit. No GPL device-tree source code is copied into the XNU overlay. Board revision on the user's individual phone remains unknown.",
     "source_files": [
       "arch/arm64/boot/dts/qcom/sdmmagpie.dtsi",
       "arch/arm64/boot/dts/qcom/sdmmagpie-moto-base.dtsi",
@@ -20,7 +20,10 @@
       "arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-dvt2-overlay.dts",
       "arch/arm64/boot/dts/qcom/sdmmagpie-hanoi-touchscreen.dtsi"
     ],
-    "source_url": "https://github.com/motorola-sm6150-devs/android_kernel_motorola_sm6150/tree/lineage-20/arch/arm64/boot/dts/qcom"
+    "source_url": "https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/tree/ab5687e4937cbfaddc1bfa768e32c84472f20074/arch/arm64/boot/dts/qcom",
+    "source_commit": "ab5687e4937cbfaddc1bfa768e32c84472f20074",
+    "source_branch": "14",
+    "repository_archived": true
   },
   "soc_platform": {
     "device_tree_compatible": "qcom,sdmmagpie",
