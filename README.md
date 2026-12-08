@@ -26,11 +26,19 @@ This repository contains original research, documentation, configuration example
 
 ## Repository layout
 
-- `configs/` — version-specific research configuration examples
-- `devices/hanoip/` — Moto G60 hardware research and known facts
-- `docs/` — architecture, roadmap, and development notes
+- `arch/arm64/` — ARM64 boot and architecture integration research
+- `kernel/` — XNU source integration plan, patches and validation design
+- `drivers/board/` — HANOIP hardware-driver research
+- `drivers/iokit/` — Darwin-facing driver interface research
+- `components/` — platform component research, including Apple ID and App Store
+- `darwin/` and `userland/` — Darwin and project-owned userspace research
+- `devices/hanoip/` — Moto G60 hardware inventory and evidence
+- `configs/` — iOS 26 and iOS 27 research configuration examples
+- `tools/`, `scripts/`, `workbench/` — safe host-side utilities and tests
+- `docs/` — architecture, roadmap, status, HakiOS audit and App Store research
 - `patches/` — patch policy and versioning documentation
-- `scripts/` — local repository checks
+
+Most new subsystem directories currently contain design notes only. They are not working drivers or services.
 
 ## Development principles
 
@@ -40,16 +48,24 @@ This repository contains original research, documentation, configuration example
 4. Review the license and provenance of any external code before reuse.
 5. Keep proprietary Apple firmware and binaries out of this repository.
 6. Do not modify the phone's bootloader or partitions as part of documentation-only milestones.
+7. Keep Apple ID, App Store installation, purchases, activation and device trust as separate compatibility questions.
 
 ## Current milestones
 
 - [x] Establish project identity and repository structure
 - [x] Document the HANOIP target and research boundaries
+- [x] Audit HakiOS architecture as a reference without importing its code
+- [x] Add initial kernel, ARM64, driver, Darwin and component scaffolding
+- [x] Document Apple ID and App Store research requirements
 - [ ] Inventory the existing HANOIP kernel and device-tree sources
-- [ ] Audit HakiOS build and patch infrastructure for license-compatible reuse
-- [ ] Define reproducible host-side checks
+- [ ] Pin and audit an upstream XNU source revision
+- [ ] Define reproducible host-side tests beyond configuration validation
 - [ ] Document XNU/ARM64 compatibility gaps
 - [ ] Establish evidence-based boot-validation criteria
+
+## Safe host checks
+
+Run `make check` to validate the current configuration templates. This does not compile XNU, build iOS, test hardware, install applications or boot the phone.
 
 ## Disclaimer
 
