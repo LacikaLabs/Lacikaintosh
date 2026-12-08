@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "device": {
+    "manufacturer": "Motorola",
+    "product": "Moto G60",
+    "codename": "hanoip",
+    "model": "XT2135-2",
+    "architecture": "arm64",
+    "android_build": "S2RIS32.32-20-9-9-2-3"
+  },
+  "platform": {
+    "soc_family": {
+      "value": "SM7150 / SDM Magpie platform",
+      "evidence_status": "verified_from_source",
+      "note": "The HANOIP device-tree family is present in the cited SDM Magpie kernel tree. The upstream repository name contains 'sm6150', so repository naming alone is not used as SoC evidence."
+    },
+    "device_tree": {
+      "source_repository": "motorola-sm6150-devs/android_kernel_motorola_sm6150",
+      "source_branch": "lineage-20",
+      "source_commit": "5b04fac0cb2a8311ae69c8644384426e838d91fe",
+      "base_soc_file": "arch/arm64/boot/dts/qcom/sdmmagpie.dtsi",
+      "hanoip_overlay_files": [
+        "arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-evt1-overlay.dts",
+        "arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-dvt1-overlay.dts",
+        "arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-dvt2-overlay.dts",
+        "arch/arm64/boot/dts/qcom/sdmmagpie-hanoip-common-overlay.dtsi"
+      ],
+      "board_revision_for_this_phone": {
+        "value": null,
+        "evidence_status": "unknown",
+        "note": "The source tree has EVT1, DVT1 and DVT2 overlay variants. The exact overlay for this physical handset has not been identified."
+      }
+    },
+    "cpu": {
+      "count": 8,
+      "compatible": "arm,armv8",
+      "enable_method": "psci",
+      "affinity_register_values": [
+        "0x0",
+        "0x100",
+        "0x200",
+        "0x300",
+        "0x400",
+        "0x500",
+        "0x600",
+        "0x700"
+      ],
+      "capacity_dmips_mhz": {
+        "cpu0_to_cpu5": 1024,
+        "cpu6_to_cpu7": 1740
+      },
+      "evidence_status": "verified_from_source"
+    },
+    "psci": {
+      "compatible": "arm,psci-1.0",
+      "method": "smc",
+      "evidence_status": "verified_from_source"
+    },
+    "interrupt_controller": {
+      "gic": "GICv3",
+      "distributor_base": "0x17a00000",
+      "distributor_size": "0x10000",
+      "redistributor_base": "0x17a60000",
+      "redistributor_size": "0x100000",
+      "redistributor_regions": 1,
+      "redistributor_stride": "0x20000",
+      "pdc_base": "0x0b220000",
+      "pdc_size": "0x400",
+      "evidence_status": "verified_from_source"
+    },
+    "timer": {
+      "compatible": "arm,armv8-timer",
+      "clock_frequency_hz": 19200000,
+      "ppi_interrupts": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "evidence_status": "verified_from_source"
+    },
+    "hanoip_overlay_identity": {
+      "model": "hanoip",
+      "msm_id": 365,
+      "board_id": [
+        "0x4c",
+        "0xa100"
+      ],
+      "evidence_status": "verified_from_source",
+      "note": "These identifiers are read from the EVT1 overlay. They do not prove that this phone selects that overlay."
+    }
+  },
+  "evidence_policy": {
+    "source_kind": "third_party_kernel_device_tree",
+    "source_is_motorola_official": false,
+    "copied_source_code": false,
+    "warning": "Device-tree descriptions are evidence of the Linux platform configuration, not proof that corresponding Darwin/XNU drivers exist or work. Confirm the exact board variant and runtime hardware before using values for initialization."
+  },
+  "support_status": "research",
+  "boot_confirmed": false,
+  "bluetooth": "intentionally_unsupported"
+}
