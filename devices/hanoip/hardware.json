@@ -1,19 +1,98 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "device": {
     "manufacturer": "Motorola",
     "product": "Moto G60",
+    "model": "XT2135-2",
     "codename": "hanoip",
     "architecture": "arm64",
     "android_version": "12",
     "android_build": "S2RIS32.32-20-9-9-2-3",
-    "soc_family": {
-      "value": "SM6150",
-      "evidence_status": "reported_unverified",
-      "note": "Recorded from project inventory; confirm against authoritative device-tree and SoC source before using as a build target."
+    "soc_platform": {
+      "value": "Qualcomm SDM Magpie",
+      "evidence_status": "source_confirmed",
+      "evidence": "Motorola HANOIP kernel DTS root declares compatible=qcom,sdmmagpie, qcom,msm-id=<365 0x0>, qcom,msm-name=SDMMAGPIE.",
+      "source": "https://github.com/moto-hanoip/android_kernel_motorola_msm-4.14/blob/14/arch/arm64/boot/dts/qcom/sdmmagpie.dtsi"
+    },
+    "soc_marketing_identity": {
+      "value": null,
+      "evidence_status": "unresolved",
+      "note": "Do not infer a commercial Snapdragon model from the platform-family string alone."
+    },
+    "board_revision": {
+      "value": null,
+      "evidence_status": "unresolved",
+      "candidates": [
+        {"name": "EVT1", "board_id": "0x4C 0xA100"},
+        {"name": "DVT1", "board_id": "0x4C 0xB100"},
+        {"name": "DVT2", "board_id": "0x4C 0xB200"}
+      ],
+      "note": "The matching overlay for this physical handset has not been identified."
+    },
+    "cpu": {
+      "architecture": "ARMv8",
+      "logical_cpu_nodes": 8,
+      "evidence_status": "source_confirmed",
+      "note": "The common SoC DTS defines CPU0 through CPU7. Live online state and exact topology remain unverified."
+    },
+    "firmware_interfaces": {
+      "psci": {"version": "1.0", "method": "smc", "evidence_status": "source_confirmed"}
+    },
+    "interrupts": {
+      "gic": "GICv3",
+      "gicd_base": "0x17a00000",
+      "gicr_base": "0x17a60000",
+      "pdc_compatible": "qcom,pdc-sdmmagpie",
+      "pdc_base": "0x0b220000",
+      "evidence_status": "source_confirmed"
+    },
+    "timer": {
+      "compatible": "arm,armv8-timer",
+      "declared_clock_hz": 19200000,
+      "evidence_status": "source_confirmed",
+      "note": "Actual counter behavior/frequency is not yet validated on the handset."
+    },
+    "display": {
+      "panel_candidate": "Tianma ILI7807S",
+      "resolution": "1080x2460",
+      "evidence_status": "source_candidate",
+      "note": "Declared in Hanoi panel include; exact fitted panel is not yet live-confirmed."
+    },
+    "touchscreen": {
+      "compatible": "tchip,ilitek",
+      "bus": "QUPv3 SE6 SPI",
+      "reset_gpio": 8,
+      "irq_gpio": 9,
+      "evidence_status": "source_candidate"
+    },
+    "storage": {
+      "interface": "UFS",
+      "controller_node": "ufshc_mem",
+      "controller_base": "0x01d84000",
+      "evidence_status": "source_confirmed",
+      "capacity": null
+    },
+    "pmic": {
+      "descriptions": ["PM6150", "PM6150L"],
+      "evidence_status": "source_confirmed",
+      "note": "Exact populated board configuration remains to be validated."
+    },
+    "nfc": {
+      "compatible": "qcom,nq-nci",
+      "i2c_address": "0x28",
+      "evidence_status": "source_candidate"
+    },
+    "memory": {
+      "total_ram_bytes": null,
+      "evidence_status": "unresolved",
+      "note": "DTS reserved-memory carveouts are not the total physical RAM map."
     }
+  },
+  "project_policy": {
+    "bluetooth": "intentionally_unsupported_and_disabled"
   },
   "support_status": "research",
   "boot_confirmed": false,
-  "warning": "Inventory metadata only. This file is not a hardware description, device tree, driver configuration, or boot profile."
+  "inventory_document": "HARDWARE-INVENTORY.md",
+  "warning": "Source-backed preliminary inventory only. Linux device-tree declarations are not an XNU device tree, driver implementation, validated physical register map, or boot profile."
 }
