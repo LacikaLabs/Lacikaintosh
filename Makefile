@@ -57,6 +57,11 @@ check-native:
 	  -Ikernel/overlay/osfmk kernel/overlay/osfmk/arm64/lacika_platform.c \
 	  tests/native/test_lacika_platform.c -o "$$bin"; \
 	"$$bin"
+	@set -eu; bin=$$(mktemp); trap 'rm -f "$$bin"' EXIT; \
+	$(CC) -std=c11 -Wall -Wextra -Werror -pedantic -O2 \
+	  -Ikernel/overlay/osfmk kernel/overlay/osfmk/arm64/lacika_hanoip_platform.c \
+	  tests/native/test_lacika_hanoip_platform.c -o "$$bin"; \
+	"$$bin"
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
