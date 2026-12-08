@@ -30,6 +30,7 @@ check-configs:
 
 check-hanoip:
 	$(PYTHON) tools/validate_hanoip.py
+	$(PYTHON) tools/validate_hanoip_platform.py
 
 check-kernel-metadata:
 	$(PYTHON) scripts/check-kernel-metadata.py
