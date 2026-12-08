@@ -207,6 +207,34 @@
       "ro.boot.boot_devices": {
         "value": "soc/1d84000.ufshc",
         "status": "observed_on_user_device"
+      },
+      "ro.baseband": {
+        "value": "msm",
+        "status": "observed_on_user_device"
+      },
+      "ro.hardware": {
+        "value": "qcom",
+        "status": "observed_on_user_device"
+      },
+      "ro.hardware.soc.manufacturer": {
+        "value": "qcom",
+        "status": "observed_on_user_device"
+      },
+      "ro.revision": {
+        "value": "pvt",
+        "status": "observed_on_user_device"
+      },
+      "ro.vendor.product.hardware.sku.variant": {
+        "value": "dn",
+        "status": "observed_on_user_device"
+      },
+      "ro.boot.secure_hardware": {
+        "value": "1",
+        "status": "observed_on_user_device"
+      },
+      "ro.boot.product.vendor.sku": {
+        "value": "",
+        "status": "queried_empty_or_not_reported"
       }
     },
     "interpretation": {
@@ -235,13 +263,75 @@
         "soc_id": {
           "value": "365",
           "status": "observed_on_user_device"
+        },
+        "hw_platform": {
+          "value": "IDP",
+          "status": "observed_on_user_device"
+        },
+        "platform_subtype": {
+          "value": "Unknown",
+          "status": "observed_on_user_device"
+        },
+        "platform_subtype_id": {
+          "value": "0",
+          "status": "observed_on_user_device"
+        },
+        "platform_version": {
+          "value": "65536",
+          "status": "observed_on_user_device"
+        },
+        "chip_name": {
+          "value": "SM7150",
+          "status": "observed_on_user_device"
+        },
+        "chip_family": {
+          "value": "0x60",
+          "status": "observed_on_user_device"
+        },
+        "pmic_model": {
+          "value": "65576",
+          "status": "observed_on_user_device"
+        },
+        "pmic_die_revision": {
+          "value": "131072",
+          "status": "observed_on_user_device"
         }
       },
       "interpretation": {
         "platform_match": "machine SDMMAGPIE and soc_id 365 match the pinned HANOIP reference device-tree platform identity.",
         "revision": "SoC silicon revision 1.0; not a mapping to HANOIP EVT1/DVT1/DVT2 board overlay.",
-        "serial_number": "Not collected; access was denied. Serial number is not needed for board identification."
+        "serial_number": "Not collected; access was denied. Serial number is not needed for board identification.",
+        "additional_values": "hw_platform IDP, platform subtype Unknown (ID 0), platform_version 65536, chip_family 0x60, pmic_model 65576 and pmic_die_revision 131072 are recorded as raw sysfs values only; no board-variant or exact PMIC decoding is asserted.",
+        "cpu_isa_warning": "dalvik.vm.isa.arm.variant=cortex-a9 and dalvik.vm.isa.arm64.variant=generic are Android runtime properties, not reliable physical CPU identification; excluded from CPU topology conclusions.",
+        "board_selection": "The readable platform attributes do not provide the HANOIP qcom,board-id. /proc/device-tree access was denied; the overlay selection remains unresolved."
       }
     }
+  },
+  "inventory_state": {
+    "status": "frozen_baseline",
+    "frozen_at": "2026-12-08",
+    "scope": "Evidence-backed HANOIP hardware inventory baseline. Future changes require new evidence and a follow-up commit; this freeze does not claim hardware support or bootability.",
+    "board_overlay_selection": "unresolved",
+    "board_revision_observation": "PVT (Android-reported); no documented mapping to EVT1, DVT1 or DVT2 has been established.",
+    "evidence_policy": "Keep user-device observations, reference-device-tree facts, and engineering interpretations distinct. Do not infer board IDs, exact PMIC identity, panel identity, or driver functionality from unrelated properties."
+  },
+  "board_variants_status": {
+    "selection": "unresolved",
+    "reason": "The available Android properties and readable SoC sysfs attributes do not expose the qcom,board-id needed to select an overlay.",
+    "candidates": [
+      {
+        "revision": "EVT1",
+        "qcom_board_id": "0x4C 0xA100"
+      },
+      {
+        "revision": "DVT1",
+        "qcom_board_id": "0x4C 0xB100"
+      },
+      {
+        "revision": "DVT2",
+        "qcom_board_id": "0x4C 0xB200"
+      }
+    ],
+    "note": "These are reference-source candidates, not an identification of the user's physical board."
   }
 }
