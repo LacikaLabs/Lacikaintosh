@@ -1,0 +1,22 @@
+diff --git a/osfmk/conf/files.arm64 b/osfmk/conf/files.arm64
+--- a/osfmk/conf/files.arm64
++++ b/osfmk/conf/files.arm64
+@@ -3,6 +3,7 @@
+ OPTIONS/fb			optional fb
+ 
+ osfmk/arm64/lacika_platform.c	standard
++osfmk/arm64/lacika_hanoip_platform.c	standard
+ OPTIONS/debug			optional debug
+ 
+ osfmk/vm/vm_apple_protect.c	 standard
+diff --git a/osfmk/arm64/Makefile b/osfmk/arm64/Makefile
+--- a/osfmk/arm64/Makefile
++++ b/osfmk/arm64/Makefile
+@@ -46,6 +46,7 @@ EXPORT_MD_LIST = \
+ 	cpc_arm64.h \
+ 	hv_hvc.h \
+ 	lacika_platform.h \
++	lacika_hanoip_platform.h \
+ 	lowglobals.h \
+ 	machine_cpuid.h \
+ 	machine_remote_time.h \
