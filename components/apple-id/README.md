@@ -2,12 +2,13 @@
 
 **Status: RESEARCH — NO AUTHENTICATION IMPLEMENTED OR TESTED**
 
-## Code in this directory
+## Native C implementation
 
-- `capabilities.json`: non-secret inventory of platform capabilities and evidence status.
-- `validate_capabilities.py`: validates the inventory and prevents unsupported status labels.
+- `apple_id_compat.h`: capability flags and assessment result types.
+- `apple_id_compat.c`: reports missing platform prerequisites and explicitly returns `INTEGRATION_NOT_IMPLEMENTED` even when all prerequisites are marked present.
+- `Makefile`: compiles and runs the native C test.
 
-The validator is exercised by `tests/test_apple_components.py` and runs through `make check`.
+This is a requirements assessor, not an Apple Account client. It does not collect credentials, create tokens, contact Apple, or claim sign-in support.
 
 ## Research questions
 
@@ -23,4 +24,4 @@ The validator is exercised by `tests/test_apple_components.py` and runs through 
 - Do not claim sign-in works based only on an App Store download demonstration.
 - GitHub Actions validates our source and metadata; it cannot enable Apple Account authentication on HANOIP.
 
-Any future implementation must use legitimate account flows and document the supported platform requirements.
+Run `make check-native` from the repository root to compile and execute this module's host-side test.
