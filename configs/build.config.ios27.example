@@ -1,0 +1,20 @@
+# Lacikaintosh iOS 27 research configuration
+# Template only: not a working Apple build configuration.
+
+PROJECT_NAME="Lacikaintosh"
+OS_TARGET="ios27"
+DEVICE="hanoip"
+ARCH="arm64"
+
+# Set these only after source revisions have been verified.
+XNU_SOURCE=""
+XNU_REVISION=""
+
+# HakiOS integration is disabled until scripts, compatibility, and licenses
+# have been reviewed. Do not point this at an uninspected checkout.
+HAKIOS_INTEGRATION="disabled"
+HAKIOS_SOURCE=""
+
+# Research status; this template does not build or boot iOS.
+CONFIG_STATUS="template"
+BOOT_CONFIRMED="no"
