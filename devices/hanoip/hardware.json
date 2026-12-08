@@ -18,7 +18,7 @@
     "soc_marketing_identity": {
       "value": null,
       "evidence_status": "unresolved",
-      "note": "Do not infer a commercial Snapdragon model from the platform-family string alone."
+      "note": "SDM Magpie device-tree identity does not by itself establish a commercial Snapdragon model."
     },
     "board_revision": {
       "value": null,
