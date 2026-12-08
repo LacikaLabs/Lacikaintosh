@@ -1,24 +1,33 @@
-# Lacikaintosh: safe host-side repository checks only.
+# Lacikaintosh: safe host-side validation only.
 # No kernel compilation, firmware download, flashing, or device writes.
 
 .DEFAULT_GOAL := help
 PYTHON ?= python3
 
-.PHONY: help check check-configs status
+.PHONY: help check check-configs check-hanoip test status
 
 help:
 	@echo "Lacikaintosh development targets"
-	@echo "  make check          Run all currently available host-side checks"
+	@echo "  make check          Run all available host-side checks"
+	@echo "  make test           Run Python unit tests"
 	@echo "  make check-configs  Validate iOS 26/27 research templates"
+	@echo "  make check-hanoip   Validate the HANOIP inventory metadata"
 	@echo "  make status         Print the current research status"
 
-check: check-configs
+check: check-configs check-hanoip test
 
 check-configs:
 	$(PYTHON) scripts/check-configs.py
+
+check-hanoip:
+	$(PYTHON) tools/validate_hanoip.py
+
+test:
+	$(PYTHON) -m unittest discover -s tests -v
 
 status:
 	@echo "Lacikaintosh: RESEARCH"
 	@echo "Target: Motorola Moto G60 (HANOIP)"
 	@echo "iOS boot: NOT CONFIRMED"
-	@echo "No device or firmware changes are performed by this target."
+	@echo "Checks are host-side metadata tests only."
+	@echo "No device or firmware changes are performed by these targets."
