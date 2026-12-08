@@ -8,7 +8,7 @@
 | Model | XT2135-2 |
 | Codename | hanoip |
 | Architecture | ARM64 |
-| SoC platform | SM7150 / SDM Magpie |
+| SoC platform | SDM Magpie (`qcom,sdmmagpie`; MSM ID 365) |
 | Android build | S2RIS32.32-20-9-9-2-3 |
 | Project support status | Research |
 | iOS boot status | Not confirmed |
