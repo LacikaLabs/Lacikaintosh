@@ -2,12 +2,13 @@
 
 **Status: RESEARCH — NO HANOIP TEST**
 
-## Code in this directory
+## Native C implementation
 
-- `catalog.json`: synthetic catalog fixture; it is not a real App Store response.
-- `validate_catalog.py`: validates catalog metadata and rejects claims that fixture entries are downloadable.
+- `app_store_metadata.h`: package metadata structure, architecture flags and validation result codes.
+- `app_store_metadata.c`: bounded validation of bundle identifiers, version/name fields, architecture flags and evidence labels.
+- `Makefile`: compiles and runs the native C test.
 
-The validator is covered by `tests/test_apple_components.py` and runs through `make check`.
+The validator handles descriptive metadata only. It does not query Apple's storefront, download packages, verify code signatures, install apps, or launch them. A metadata record marked as externally verified is only a declaration supplied by the caller, not cryptographic proof.
 
 ## Research tracks
 
@@ -24,3 +25,5 @@ Keep catalog browsing, downloading, installing, launching, account sign-in, purc
 - Do not store Apple account credentials, proprietary app packages, signing keys or private service tokens in this repository.
 - Do not bypass Apple's security, signing or payment controls.
 - GitHub Actions can test our parser and compatibility logic; it cannot make the App Store work on the phone by itself.
+
+Run `make check-native` from the repository root to compile and execute this module's host-side test.
