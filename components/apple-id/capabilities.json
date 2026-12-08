@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "component": "apple-id",
+  "platform": "Lacikaintosh",
+  "overall_status": "research",
+  "capabilities": [
+    {
+      "id": "account-authentication",
+      "description": "Legitimate Apple Account authentication through supported platform flows",
+      "status": "not_implemented",
+      "evidence": [],
+      "security_boundary": "Never collect credentials, cookies, session tokens, or private keys in this project."
+    },
+    {
+      "id": "device-trust",
+      "description": "Platform device identity, attestation, and hardware-backed trust dependencies",
+      "status": "unknown",
+      "evidence": [],
+      "security_boundary": "Do not impersonate Apple devices or bypass device trust."
+    },
+    {
+      "id": "secure-key-storage",
+      "description": "Hardware-backed key storage and protected key operations",
+      "status": "unknown",
+      "evidence": [],
+      "security_boundary": "No private keys or secret material are stored in this repository."
+    }
+  ],
+  "note": "Research inventory only. This file does not implement Apple Account sign-in."
+}
