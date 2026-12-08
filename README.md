@@ -27,7 +27,7 @@ This repository contains original research, documentation, configuration example
 ## Repository layout
 
 - `arch/arm64/` — ARM64 boot and architecture integration research
-- `kernel/` — XNU source integration plan, patches and validation design
+- `kernel/` — pinned XNU source integration, overlay, patch series and verification
 - `drivers/board/` — HANOIP hardware-driver research
 - `drivers/iokit/` — Darwin-facing driver interface research
 - `components/` — platform component research, including Apple ID and App Store
@@ -36,9 +36,9 @@ This repository contains original research, documentation, configuration example
 - `configs/` — iOS 26 and iOS 27 research configuration examples
 - `tools/`, `scripts/`, `workbench/` — safe host-side utilities and tests
 - `docs/` — architecture, roadmap, status, HakiOS audit and App Store research
-- `patches/` — patch policy and versioning documentation
+- `patches/` — project-wide patch policy and versioning documentation
 
-Most new subsystem directories currently contain design notes only. They are not working drivers or services.
+Most hardware and userspace subsystem directories currently contain design notes or limited validation code. They are not working drivers or services.
 
 ## Development principles
 
@@ -47,7 +47,7 @@ Most new subsystem directories currently contain design notes only. They are not
 3. Never label a feature as working without a reproducible test on the target device.
 4. Review the license and provenance of any external code before reuse.
 5. Keep proprietary Apple firmware and binaries out of this repository.
-6. Do not modify the phone's bootloader or partitions as part of documentation-only milestones.
+6. Do not modify the phone's partitions as part of source-infrastructure milestones.
 7. Keep Apple ID, App Store installation, purchases, activation and device trust as separate compatibility questions.
 
 ## Current milestones
@@ -57,15 +57,17 @@ Most new subsystem directories currently contain design notes only. They are not
 - [x] Audit HakiOS architecture as a reference without importing its code
 - [x] Add initial kernel, ARM64, driver, Darwin and component scaffolding
 - [x] Document Apple ID and App Store research requirements
+- [x] Pin a public XNU baseline and add initial source assembly tooling
+- [x] Add an ordered (currently empty) XNU patch series
+- [ ] Implement and test a safe overlay/patch export round-trip
+- [ ] Establish a reproducible XNU build toolchain and ARM64 configuration
 - [ ] Inventory the existing HANOIP kernel and device-tree sources
-- [ ] Pin and audit an upstream XNU source revision
-- [ ] Define reproducible host-side tests beyond configuration validation
-- [ ] Document XNU/ARM64 compatibility gaps
+- [ ] Document XNU/HANOIP compatibility gaps
 - [ ] Establish evidence-based boot-validation criteria
 
 ## Safe host checks
 
-Run `make check` to validate the current configuration templates. This does not compile XNU, build iOS, test hardware, install applications or boot the phone.
+Run `make check` for offline configuration, metadata, native-component and Python tests. Run `make kernel-verify` separately to fetch the pinned public XNU source and verify source assembly. Neither command builds iOS, tests hardware, installs applications or boots the phone.
 
 ## Disclaimer
 
