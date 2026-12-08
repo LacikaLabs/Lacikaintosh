@@ -1,0 +1,28 @@
+# Build output
+out/
+build/
+dist/
+*.o
+*.a
+*.so
+*.dylib
+*.elf
+*.bin
+*.img
+*.dtb
+*.dtbo
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.mobileprovision
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
