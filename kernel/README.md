@@ -4,8 +4,7 @@
 
 ## Source model
 
-Lacikaintosh follows the useful separation used by HakiOS without copying its
-implementation:
+Lacikaintosh follows the useful separation used by HakiOS without copying its implementation:
 
 | Path | Purpose |
 | --- | --- |
@@ -14,62 +13,70 @@ implementation:
 | patches/ | Reviewed changes to existing upstream files. |
 | patches/series | Ordered list of patches to apply. |
 | lib.sh | Shared validation and path helpers. |
-| assemble.sh | Fetches and verifies the pinned source, copies the overlay and applies the patch series. |
+| assemble.sh | Fetches and verifies pinned source, copies the overlay and applies patches in order. |
 | export.sh | Exports local source changes to the overlay and patch series, with conservative limits. |
 | import-patch.sh | Validates and registers one patch against an assembled source tree. |
-| verify.sh | Repeats assembly in a temporary directory and checks source/patch integrity. |
+| verify.sh | Fetches and assembles pinned XNU, then checks source/patch integrity. |
+| roundtrip.sh | Runs isolated Git-fixture tests for patch import, export and reassembly. |
 
 The initial baseline is XNU xnu-12377.121.6, pinned to commit
 ac9718fb1af618d5ce8678d0dc6e8a58f252216f. The annotated Apple tag was checked
-and its target commit matches this pin. This is a public source baseline also
-used in the HakiOS tree audit. It is not a claim that HANOIP is supported, and
-it does not establish iOS 27 compatibility.
+and its target commit matches this pin. This is not a claim that HANOIP is
+supported, and it does not establish iOS 27 compatibility.
 
 ## Commands
 
-Offline metadata validation:
+Offline metadata and source-workflow checks:
 
-    make check-kernel-metadata
+    make check
 
-Fetch and assemble the exact upstream source:
+Run isolated patch import/export round-trip tests (no XNU download required):
 
-    bash kernel/assemble.sh ../xnu-lacikaintosh
+    make kernel-roundtrip
 
-Verify that the pinned source and patch series assemble:
+Fetch and assemble the exact upstream source (network required):
 
-    bash kernel/verify.sh
+    make kernel-verify
+
+Inspect compiler, linker, SDK and ARM64 capabilities:
+
+    make toolchain-report
 
 Import a reviewed patch against an assembled tree:
 
     bash kernel/import-patch.sh 0001-topic-name.patch ../xnu-lacikaintosh
 
-Export local changes from an assembled tree:
+Export local changes from a cleanly assembled tree:
 
     bash kernel/export.sh ../xnu-lacikaintosh
 
-The import command checks the patch against the supplied tree and appends it
-to the ordered series; it does not modify that tree. Reassemble into a fresh
-destination after changing the series.
+The import command validates a patch against the supplied tree and appends it
+to the ordered series; it does not modify that source tree. Reassemble into a
+fresh destination after changing the series.
 
 The initial export command is intentionally conservative: it exports
 untracked files into overlay and tracked modifications into a patch. It
 currently requires an empty patch series to avoid duplicating patches that
-have already been applied. It refuses upstream file deletions. Review all
-generated files before committing them.
+have already been applied. It refuses upstream file deletions. The automated
+tests verify this guard, successful import/export, invalid and duplicate
+patch rejection, and export-then-reassemble content preservation.
 
-Network commands accept --from REPOSITORY_URL to use a local clone or mirror
-containing the same tag. The assemble destination must not already exist.
+## Toolchain detection
+
+tools/detect-toolchain.py reports host tools, their discovered versions,
+Clang's advertised targets, and common SDK locations. It does not install
+anything, download an SDK, or claim that a complete XNU build environment is
+available. kernel_build_ready deliberately remains false until a documented
+build configuration and an actual reproducible compile/link test exist.
 
 ## Current limits
 
 - The patch series is intentionally empty.
-- The overlay contains no kernel implementation yet.
-- There is not yet a build script: the exact external toolchain, SDK inputs and
-  ARM64 platform configuration must be established before a build command can
-  be called reproducible.
-- Assembly and verification do not compile, link, boot, or test a kernel.
+- The overlay contains no HANOIP kernel implementation yet.
+- There is not yet a reproducible XNU build script or verified target config.
+- Assembly and round-trip tests do not compile, link, boot, or test a kernel.
 - No firmware, proprietary binaries, private keys, credentials or signing
   material are downloaded or stored.
 
-Next tasks are patch round-trip tests, a toolchain capability report, and then
-the first minimal Lacikaintosh-owned XNU source addition.
+The next engineering task after this infrastructure is a minimal, evidence-
+backed Lacikaintosh-owned XNU source addition and its first real compile check.
