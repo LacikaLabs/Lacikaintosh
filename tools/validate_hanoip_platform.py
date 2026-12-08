@@ -21,6 +21,13 @@ def validate(profile: dict) -> list[str]:
         errors.append("evidence must be labelled reference_device_tree")
     if not evidence.get("source_url") or not evidence.get("source_files"):
         errors.append("device-tree source provenance is required")
+    commit = evidence.get("source_commit", "")
+    if not isinstance(commit, str) or len(commit) != 40 or any(ch not in "0123456789abcdef" for ch in commit):
+        errors.append("evidence.source_commit must be a full lowercase Git commit SHA")
+    if evidence.get("source_branch") != "14" or evidence.get("repository_archived") is not True:
+        errors.append("source branch/archive provenance must be explicit")
+    if isinstance(commit, str) and commit and commit not in str(evidence.get("source_url", "")):
+        errors.append("source_url must point to the pinned source commit")
     cpu = profile.get("cpu_topology", {})
     if cpu.get("cpu_count") != 8 or len(cpu.get("affinity_ids", [])) != 8:
         errors.append("expected eight documented CPU affinity IDs")
