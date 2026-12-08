@@ -215,6 +215,33 @@
       "pvt": "PVT is the reported hardware revision label; it cannot safely be mapped to EVT1/DVT1/DVT2 device-tree board IDs without a documented mapping.",
       "device_tree_access": "Reads of /proc/device-tree/model, qcom,board-id and qcom,msm-id returned Permission denied in the user's shell; values remain unobserved.",
       "note": "Android properties are observations from the user's running Android build, not proof of Darwin/XNU hardware support."
+    },
+    "soc_sysfs": {
+      "collection_method": "read-only reads from /sys/devices/soc0 via Termux",
+      "collected_at": "2026-12-08",
+      "properties": {
+        "machine": {
+          "value": "SDMMAGPIE",
+          "status": "observed_on_user_device"
+        },
+        "family": {
+          "value": "Snapdragon",
+          "status": "observed_on_user_device"
+        },
+        "revision": {
+          "value": "1.0",
+          "status": "observed_on_user_device"
+        },
+        "soc_id": {
+          "value": "365",
+          "status": "observed_on_user_device"
+        }
+      },
+      "interpretation": {
+        "platform_match": "machine SDMMAGPIE and soc_id 365 match the pinned HANOIP reference device-tree platform identity.",
+        "revision": "SoC silicon revision 1.0; not a mapping to HANOIP EVT1/DVT1/DVT2 board overlay.",
+        "serial_number": "Not collected; access was denied. Serial number is not needed for board identification."
+      }
     }
   }
 }
