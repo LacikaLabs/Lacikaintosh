@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "device": {
+    "manufacturer": "Motorola",
+    "product": "Moto G60",
+    "model": "XT2135-2",
+    "codename": "hanoip"
+  },
+  "collection": {
+    "date": "2026-12-08",
+    "method": "Read-only Android property queries through Termux",
+    "environment": "Running Android userspace; no bootloader or kernel modifications performed"
+  },
+  "android_properties": {
+    "ro.product.device": {
+      "value": "hanoip",
+      "evidence_status": "observed_on_user_device"
+    },
+    "ro.product.board": {
+      "value": "hanoip",
+      "evidence_status": "observed_on_user_device"
+    },
+    "ro.boot.hardware": {
+      "value": "qcom",
+      "evidence_status": "observed_on_user_device"
+    },
+    "ro.board.platform": {
+      "value": "sm6150",
+      "evidence_status": "observed_on_user_device",
+      "note": "Android board-platform property; retain separately from the reported SoC model."
+    },
+    "ro.soc.model": {
+      "value": "SM7150",
+      "evidence_status": "observed_on_user_device"
+    },
+    "ro.soc.manufacturer": {
+      "value": "QTI",
+      "evidence_status": "observed_on_user_device"
+    },
+    "ro.boot.hardware.revision": {
+      "value": "pvt",
+      "evidence_status": "observed_on_user_device"
+    },
+    "ro.boot.revision": {
+      "value": "pvt",
+      "evidence_status": "observed_on_user_device"
+    }
+  },
+  "userspace_abi": {
+    "primary": "arm64-v8a",
+    "supported": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "armeabi"
+    ],
+    "evidence_status": "observed_on_user_device",
+    "note": "These are Android userspace ABI properties. They do not independently establish the kernel image format, boot protocol, or XNU compatibility."
+  },
+  "device_tree_access": {
+    "path_checked": "/proc/device-tree/compatible",
+    "result": "permission_denied",
+    "evidence_status": "not_observed",
+    "note": "Termux could not read this path. No compatible string is inferred from this failed read."
+  },
+  "interpretation": {
+    "device_identity": "The Android product device and board properties both report hanoip.",
+    "hardware_revision": "The Android boot properties report pvt. This value is not mapped here to the EVT1, DVT1, or DVT2 board overlay identifiers in the reference Linux device tree.",
+    "platform_naming": "The observed sm6150 board-platform string and SM7150 SoC model are recorded as separate properties. Neither value is silently substituted for the other.",
+    "support_status": "identity_observations_only",
+    "boot_confirmed": false,
+    "xnu_support_confirmed": false
+  }
+}
