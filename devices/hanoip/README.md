@@ -13,7 +13,7 @@
 | Project support status | Research |
 | iOS boot status | Not confirmed |
 
-The HANOIP device-tree family and SDM Magpie SoC description have been located in a third-party Motorola kernel source tree. See [platform-inventory.json](platform-inventory.json) for the recorded CPU, PSCI, GIC, PDC, timer and board-overlay findings, plus exact source paths and evidence limits.
+The HANOIP device-tree family and SDM Magpie SoC description have been located in the archived Motorola kernel source tree at commit `ab5687e4937cbfaddc1bfa768e32c84472f20074`. See [platform.json](platform.json) and [HARDWARE-INVENTORY.md](HARDWARE-INVENTORY.md) for the recorded CPU, PSCI, GIC, PDC, timer and board-overlay findings, plus exact source paths and evidence limits.
 
 ## Step 1 — hardware identification
 
