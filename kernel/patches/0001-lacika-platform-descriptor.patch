@@ -14,7 +14,7 @@ diff --git a/osfmk/arm64/Makefile b/osfmk/arm64/Makefile
 index 0000000..0000000 100644
 --- a/osfmk/arm64/Makefile
 +++ b/osfmk/arm64/Makefile
-@@ -27,6 +27,7 @@ EXPORT_MD_LIST = \
+@@ -43,5 +43,6 @@ EXPORT_MD_LIST = \
  	cpc_arm64.h \
  	hv_hvc.h \
 +	lacika_platform.h \
